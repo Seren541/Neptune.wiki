@@ -1,7 +1,7 @@
 # On making statically linked executables
 
 I have attempted to make Neptune statically linked, by using an alpine chroot
-I succeeded in building libappimage in the chroot, and used a static build of it, however, the dependancies were all still dynamic. Out of all the libraries that libappimage is linked to, only llzma can be statically linked. This means I would have to build these libraries in my chroot, and their dependancies, and so forth.
+I succeeded in building libappimage in the chroot, and extracting all the static libraries from it, however, some the dependancies were all still dynamic. Out of all the libraries that libappimage is dynamically linked to, only llzma could be statically linked. This means I would have to build these libraries in my chroot, and their dependencies, and so forth.
 This being said, this is the closest I got to static executables, and therefore nearly full cross distro compatibility:
 
 ```
